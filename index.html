@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CppLab — C++ 학습 터미널</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1 class="app-title">⚙️ CppLab</h1>
+      <p class="app-subtitle">C++ 학습 터미널</p>
+      <div id="progress-summary" class="progress-summary">
+        <div class="progress-label">진도율 —</div>
+        <div class="progress-bar"><div id="progress-bar-fill"></div></div>
+      </div>
+      <nav id="curriculum-tree" aria-label="커리큘럼"></nav>
+      <div id="snippet-section">
+        <div class="section-title">내 스니펫</div>
+        <ul id="snippet-list"></ul>
+      </div>
+      <div id="data-buttons">
+        <button id="btn-export">내보내기</button>
+        <button id="btn-import">가져오기</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </aside>
+    <div id="resize-sidebar" class="resize-handle-v" title="드래그: 목차 너비 조절 · 더블클릭: 원래대로"></div>
+    <main id="workspace">
+      <section id="editor-panel">
+        <div class="panel-toolbar">
+          <button id="btn-sidebar" title="목차 숨기기/보이기">☰</button>
+          <span class="panel-title">코드 에디터</span>
+          <span id="engine-status" class="status status-loading">엔진 준비 중…</span>
+          <div class="toolbar-buttons">
+            <button id="btn-run" disabled>▶ 실행 (Ctrl+Enter)</button>
+            <button id="btn-save-snippet">스니펫 저장</button>
+            <button id="btn-reset-editor">초기화</button>
+          </div>
+        </div>
+        <div id="lesson-panel" hidden>
+          <div class="lesson-header">
+            <span id="lesson-title"></span>
+            <span id="lesson-done-badge" class="lesson-badge" hidden>✓ 완료</span>
+          </div>
+          <div id="lesson-description" class="lesson-description"></div>
+          <div class="exercise-box">
+            <div class="exercise-label">연습 문제</div>
+            <div id="exercise-prompt" class="lesson-description"></div>
+            <div class="exercise-buttons">
+              <button id="btn-load-example">예제 코드</button>
+              <button id="btn-load-starter">연습 시작</button>
+              <button id="btn-check">정답 확인</button>
+            </div>
+          </div>
+        </div>
+        <div id="resize-lesson" class="resize-handle" title="드래그: 크기 조절 · 더블클릭: 원래대로"></div>
+        <div id="editor-wrap">
+          <div id="line-numbers">1</div>
+          <textarea id="editor" spellcheck="false">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, CppLab!" &lt;&lt; endl;
+    return 0;
+}</textarea>
+        </div>
+      </section>
+      <div id="resize-split" class="resize-handle" title="드래그: 크기 조절 · 더블클릭: 원래대로"></div>
+      <section id="console-panel">
+        <div class="panel-toolbar">
+          <span class="panel-title">출력</span>
+          <div class="toolbar-buttons">
+            <button id="btn-clear">지우기</button>
+          </div>
+        </div>
+        <details id="stdin-section">
+          <summary>표준 입력 (cin으로 읽을 값 — 한 줄에 하나씩)</summary>
+          <textarea id="stdin-box" spellcheck="false" placeholder="예: cin &gt;&gt; x; 를 두 번 쓴다면 여기에 값을 두 줄로 적으세요"></textarea>
+        </details>
+        <div id="console">
+          <div id="console-output"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- JSCPP: JS로 작성된 C++ 서브셋 인터프리터 (felixhao28/JSCPP, gh-pages 브랜치 특정 커밋에 고정) -->
+  <script src="https://cdn.jsdelivr.net/gh/felixhao28/JSCPP@76e3534f04abf9c2547aa73ddca275e8935bed38/dist/JSCPP.es5.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
