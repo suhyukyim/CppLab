@@ -108,6 +108,72 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch03",
+      "title": "3. 연산자",
+      "lessons": [
+        {
+          "id": "ch03-l01",
+          "title": "산술 연산자",
+          "description": "C++의 기본 산술 연산자는 파이썬과 거의 같아요: `+` 덧셈, `-` 뺄셈, `*` 곱셈, `/` 나눗셈, `%` 나머지.\n\n⚠️ 파이썬과 다른 점: `/` 하나만 있고 `//`는 없어요. 대신 **두 피연산자가 모두 `int`면 `/`가 자동으로 소수점 아래를 버려요** (`7 / 2`는 `3`). 실수 나눗셈을 하고 싶으면 `7.0 / 2`처럼 한쪽을 `double`로 만들어야 해요.\n\n`%`는 파이썬의 `%`와 똑같이 나머지를 구해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 7 + 2 << \" \" << 7 - 2 << \" \" << 7 * 2 << endl;\n    cout << 7 / 2 << endl;\n    cout << 7 % 2 << endl;\n    cout << 7.0 / 2 << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `a = 17`, `b = 5` 를 만들고, `a / b`(몫)와 `a % b`(나머지)를 공백으로 구분해 한 줄에 출력해 보세요. (예상 출력: `3 2`)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // a, b를 만들고 몫과 나머지를 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "3 2",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch03-l02",
+          "title": "비교 연산자와 <<의 함정",
+          "description": "두 값을 비교하면 `bool`이 나와요: `>` `<` `>=` `<=` `==` `!=`. 앞 챕터에서 배웠듯 `cout`으로 `bool`을 출력하면 `true`/`false`가 아니라 `1`/`0`으로 나와요.\n\n⚠️ **아주 흔한 함정**: `cout << 10 > 3 << endl;` 처럼 괄호 없이 쓰면 에러가 나요! `<<`가 `>`보다 우선순위가 높아서 `(cout << 10) > 3 << endl` 로 해석되기 때문이에요. 비교 결과를 출력하려면 반드시 **괄호로 감싸야** 해요: `cout << (10 > 3) << endl;`",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << (10 > 3) << endl;\n    cout << (10 == 3) << endl;\n    cout << (10 != 3) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`(10 > 3)` 처럼 괄호로 감싸서 비교 결과를 `cout`으로 출력해 보세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 괄호를 잊지 마세요\n\n    return 0;\n}",
+            "expectedOutput": "1",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch03-l03",
+          "title": "논리 연산자와 복합 대입",
+          "description": "논리 연산자는 `bool`을 조합해요: `&&`(둘 다 참), `||`(하나라도 참), `!`(반대로). 파이썬의 `and`/`or`/`not`과 같은 역할이지만 기호가 달라요.\n\n복합 대입은 계산과 대입을 한 번에 해요: `x += 5` 는 `x = x + 5` 와 같아요. `-=`, `*=`, `/=`, `%=` 도 있어요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << (true && false) << endl;\n    cout << (true || false) << endl;\n    cout << (!true) << endl;\n\n    int x = 10;\n    x += 5;\n    cout << x << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `x` 에 5를 담고, `x += 3` 으로 3을 더한 뒤 `x` 를 출력해 보세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // x를 만들어 3을 더해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "8",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch03-l04",
+          "title": "증감 연산자 — 전위 vs 후위",
+          "description": "`++`(증가), `--`(감소)는 변수를 1 늘리거나 줄이는 연산자예요. 파이썬에는 없는 C++만의 연산자예요 (파이썬은 `x += 1` 로 써야 해요).\n\n앞에 붙이는지 뒤에 붙이는지에 따라 동작이 달라요.\n- **후위(postfix) `x++`**: 지금 값을 먼저 쓰고, 그다음 1을 늘려요.\n- **전위(prefix) `++x`**: 먼저 1을 늘리고, 늘어난 값을 써요.\n\n혼자 한 줄에 쓸 때는 결과가 같지만, `cout << x++` 처럼 값을 바로 쓸 때는 차이가 드러나요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 5;\n    cout << x++ << endl;\n    cout << x << endl;\n    cout << ++x << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `count` 를 0으로 만들고, `count++` 를 두 번, `++count` 를 한 번 실행한 뒤 `count` 를 출력해 보세요. (예상 출력: `3`)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int count = 0;\n    // 여기서 count를 세 번 늘려 보세요\n\n    cout << count << endl;\n    return 0;\n}",
+            "expectedOutput": "3",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch03-p01",
+          "title": "도전 ★★ 초를 시·분·초로",
+          "description": "나눗셈(`/`)과 나머지(`%`) 연산자를 조합하는 도전 문제예요. `int`끼리 나누면 소수점 아래가 버려진다는 걸 이용해요.\n\n- 1시간 = 3600초, 1분 = 60초\n- `total / 3600` → 시간, 남은 초는 `total % 3600`\n- 남은 초를 다시 60으로 나누면 분과 초가 나와요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 130 / 60 << endl;\n    cout << 130 % 60 << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `total = 4000`(초)를 시·분·초로 바꿔 출력하세요.\n\n**통과 기준**\n- `/` 와 `%` 연산자를 사용할 것 (직접 1, 6, 40을 쓰면 안 돼요)\n- 출력: `1시간 6분 40초`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total = 4000;\n    // 시, 분, 초를 계산해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "1시간 6분 40초",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
