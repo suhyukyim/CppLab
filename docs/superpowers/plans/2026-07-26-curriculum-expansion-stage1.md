@@ -283,7 +283,7 @@ Task 1에서 ch04 챕터를 추가한 뒤 파일 끝은 이렇게 끝난다 (ch0
           "id": "ch05-p01",
           "title": "도전 ★★★ 구구단 한 단 출력",
           "description": "for문 안에 for문을 넣으면(중첩 반복) 표 같은 데이터를 만들 수 있어요. 이번엔 한 단만 뽑아서 연습해요.",
-          "exampleCode": "#include <iostream>\nusing namespace std;\nint main() {\n    for (int i = 1; i <= 2; i++) {\n        for (int j = 1; j <= 3; j++) {\n            cout << i * j << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 2; i++) {\n        for (int j = 1; j <= 3; j++) {\n            cout << i * j << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
           "exercise": {
             "prompt": "`int dan = 7;` 의 구구단을 1단부터 9까지 `7 x 1 = 7` 형식으로 한 줄씩 출력하세요.\n\n**통과 기준**\n- for문을 사용할 것\n- 9줄 출력, 형식: `7 x N = 결과`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int dan = 7;\n    // for문으로 구구단을 출력하세요\n\n    return 0;\n}",
@@ -436,7 +436,7 @@ Task 2에서 ch05 챕터를 추가한 뒤 파일 끝은 이렇게 끝난다 (ch0
           "id": "ch06-p01",
           "title": "도전 ★★★ 특정 값 개수 세기",
           "description": "배열 순회로 원하는 조건을 만족하는 원소의 **개수**를 세는 도전이에요. 최댓값 찾기와 패턴이 비슷해요 — 후보 변수 대신 카운터 변수를 0으로 시작해서 조건에 맞을 때마다 늘려요.",
-          "exampleCode": "#include <iostream>\nusing namespace std;\nint main() {\n    int nums[5] = {4, 8, 15, 16, 23};\n    int target = 15;\n    int foundIndex = -1;\n    for (int i = 0; i < 5; i++) {\n        if (nums[i] == target) {\n            foundIndex = i;\n        }\n    }\n    cout << foundIndex << endl;\n    return 0;\n}",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {4, 8, 15, 16, 23};\n    int target = 15;\n    int foundIndex = -1;\n    for (int i = 0; i < 5; i++) {\n        if (nums[i] == target) {\n            foundIndex = i;\n        }\n    }\n    cout << foundIndex << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "`int scores[7] = {88, 92, 76, 100, 65, 92, 81};` 에서 92점을 받은 학생이 몇 명인지 세어 출력하세요.\n\n**통과 기준**\n- for문으로 배열을 순회하며 셀 것\n- 출력: `2`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[7] = {88, 92, 76, 100, 65, 92, 81};\n    int target = 92;\n    int count = 0;\n    // count를 세어 출력하세요\n\n    return 0;\n}",
