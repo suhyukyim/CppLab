@@ -294,6 +294,72 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch06",
+      "title": "6. 배열과 문자열",
+      "lessons": [
+        {
+          "id": "ch06-l01",
+          "title": "배열 기초",
+          "description": "배열은 같은 자료형의 값을 여러 개 나란히 담는 상자예요. `int scores[5] = {90, 85, 100, 70, 95};` 처럼 크기와 초깃값을 함께 정해요. 파이썬 리스트와 비슷하지만, **크기가 고정**되고 **한 가지 자료형만** 담을 수 있어요.\n\n인덱스는 파이썬처럼 0부터 시작해요. `sizeof(배열) / sizeof(배열[0])` 으로 배열의 원소 개수를 구할 수 있어요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[5] = {90, 85, 100, 70, 95};\n    cout << scores[0] << \" \" << scores[2] << endl;\n    scores[1] = 88;\n    cout << scores[1] << endl;\n    cout << sizeof(scores) / sizeof(scores[0]) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int nums[5] = {1, 2, 3, 4, 5};` 를 만들고, for문으로 모든 원소를 더해 `sum` 에 담아 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {1, 2, 3, 4, 5};\n    int sum = 0;\n    // for문으로 합을 구하세요\n\n    cout << sum << endl;\n    return 0;\n}",
+            "expectedOutput": "15",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-l02",
+          "title": "char 배열로 문자열 만들기",
+          "description": "CppLab이 쓰는 C++ 서브셋은 `std::string`을 지원하지 않아요. 대신 **char 배열**로 여러 글자를 담아요: `char name[20] = \"CppLab\";` 처럼 큰따옴표로 초기화하면 문자들이 배열에 순서대로 들어가요.\n\n`cout << name` 처럼 char 배열을 통째로 출력하면 담긴 글자가 전부 나와요. 배열이라서 `name[0]` 처럼 인덱스로 한 글자씩 꺼낼 수도 있어요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char name[20] = \"CppLab\";\n    cout << name << endl;\n    cout << name[0] << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`char greeting[30] = \"hello cpp\";` 를 만들고 전체를 출력한 뒤, 7번째 글자(인덱스 6, `c`)를 따로 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char greeting[30] = \"hello cpp\";\n    // 전체 출력 후 greeting[6]을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "hello cpp\nc",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-l03",
+          "title": "<cstring> 문자열 함수",
+          "description": "`<cstring>` 헤더는 char 배열(문자열)을 다루는 함수를 모아둔 표준 라이브러리예요.\n\n- `strlen(문자열)` — 길이를 구해요 (파이썬의 `len()`)\n- `strcat(문자열1, 문자열2)` — 문자열2를 문자열1 뒤에 이어 붙여요 (문자열1의 공간이 충분해야 해요)\n- `strcmp(문자열1, 문자열2)` — 같으면 `0`, 다르면 0이 아닌 값을 돌려줘요 (파이썬의 `==` 대신 씀 — char 배열은 `==`로 비교하면 안 돼요!)",
+          "exampleCode": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char name[20] = \"hello\";\n    cout << strlen(name) << endl;\n    strcat(name, \" world\");\n    cout << name << endl;\n    cout << strcmp(\"abc\", \"abc\") << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`char word[20] = \"cat\";` 의 길이를 출력하고, `strcmp` 로 `\"cat\"` 과 같은지 검사해 같으면 `일치`, 다르면 `불일치` 를 출력하세요.",
+            "starterCode": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char word[20] = \"cat\";\n    // strlen과 strcmp를 사용하세요\n\n    return 0;\n}",
+            "expectedOutput": "3\n일치",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-l04",
+          "title": "배열 순회 응용 — 최댓값 찾기",
+          "description": "배열을 처음부터 끝까지 훑으면서 값을 비교·누적하면 최댓값, 최솟값, 합계 같은 통계를 구할 수 있어요.\n\n요령: **첫 번째 원소를 정답 후보로 미리 정해두고**, 나머지 원소들과 하나씩 비교하며 후보를 갱신해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {3, 7, 2, 9, 4};\n    int maxVal = nums[0];\n    for (int i = 1; i < 5; i++) {\n        if (nums[i] > maxVal) {\n            maxVal = nums[i];\n        }\n    }\n    cout << maxVal << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int nums[6] = {12, 45, 3, 89, 22, 67};` 에서 최솟값을 찾아 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[6] = {12, 45, 3, 89, 22, 67};\n    // 최솟값을 찾아 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "3",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-p01",
+          "title": "도전 ★★★ 특정 값 개수 세기",
+          "description": "배열 순회로 원하는 조건을 만족하는 원소의 **개수**를 세는 도전이에요. 최댓값 찾기와 패턴이 비슷해요 — 후보 변수 대신 카운터 변수를 0으로 시작해서 조건에 맞을 때마다 늘려요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {4, 8, 15, 16, 23};\n    int target = 15;\n    int foundIndex = -1;\n    for (int i = 0; i < 5; i++) {\n        if (nums[i] == target) {\n            foundIndex = i;\n        }\n    }\n    cout << foundIndex << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int scores[7] = {88, 92, 76, 100, 65, 92, 81};` 에서 92점을 받은 학생이 몇 명인지 세어 출력하세요.\n\n**통과 기준**\n- for문으로 배열을 순회하며 셀 것\n- 출력: `2`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[7] = {88, 92, 76, 100, 65, 92, 81};\n    int target = 92;\n    int count = 0;\n    // count를 세어 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "2",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
