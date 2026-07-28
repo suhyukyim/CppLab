@@ -174,6 +174,60 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch04",
+      "title": "4. 조건문",
+      "lessons": [
+        {
+          "id": "ch04-l01",
+          "title": "if/else",
+          "description": "`if (조건) { ... } else { ... }` 는 조건이 참이면 if 블록을, 거짓이면 else 블록을 실행해요. 파이썬의 `if:`/`else:` 와 같은 역할이지만, 조건을 **괄호**로 감싸고 블록은 **중괄호**로 묶는다는 점이 달라요 (콜론과 들여쓰기가 아니에요).",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 85;\n    if (score >= 60) {\n        cout << \"합격\" << endl;\n    } else {\n        cout << \"불합격\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `age`에 20을 담고, 18 이상이면 `성인`, 아니면 `미성년자`를 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age = 20;\n    // if/else로 판정해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "성인",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch04-l02",
+          "title": "else if 체인",
+          "description": "조건을 여러 개 순서대로 검사하려면 `else if`를 이어 써요. 파이썬의 `elif` 와 같은 역할이에요.\n\n위에서부터 차례로 검사해서 **처음 참이 되는 조건**의 블록만 실행돼요 — 그래서 등급처럼 구간을 나눌 때는 큰 값부터 검사하는 게 안전해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 75;\n    if (score >= 90) {\n        cout << \"A\" << endl;\n    } else if (score >= 80) {\n        cout << \"B\" << endl;\n    } else if (score >= 70) {\n        cout << \"C\" << endl;\n    } else {\n        cout << \"F\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `temp`에 28을 담고, 30 이상이면 `더움`, 20 이상이면 `적당`, 그 미만이면 `추움`을 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int temp = 28;\n    // else if 체인으로 판정해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "적당",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch04-l03",
+          "title": "switch",
+          "description": "`switch (식) { case 값: ...; break; default: ...; }` 은 하나의 값을 여러 경우와 비교할 때 `else if` 체인보다 깔끔하게 쓸 수 있어요. 파이썬에는 없는 문법이에요.\n\n⚠️ **흔한 함정**: `case` 블록 끝에 `break`를 빠뜨리면, 다음 `case`로 실행이 그대로 흘러내려가요(fall-through)! 이 성질을 역이용하면 여러 `case`를 묶어서 같은 동작을 시킬 수도 있어요 (예제 참고).",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int day = 3;\n    switch (day) {\n        case 1:\n            cout << \"월요일\" << endl;\n            break;\n        case 2:\n            cout << \"화요일\" << endl;\n            break;\n        case 3:\n            cout << \"수요일\" << endl;\n            break;\n        default:\n            cout << \"잘 모르겠어요\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `month`에 1을 담고, switch로 계절을 출력하세요: 12·1·2월은 `겨울`, 그 외는 `다른 계절`. (`case`를 이어 써서 break 없이 묶으면 세 달을 한 번에 처리할 수 있어요)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int month = 1;\n    // switch로 계절을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "겨울",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch04-p01",
+          "title": "도전 ★★ BMI 등급 판정",
+          "description": "`if`/`else if`를 실전 계산에 조합해 보는 도전이에요.\n\nBMI(체질량지수) = 몸무게(kg) ÷ (키(m) × 키(m))",
+          "exampleCode": "#include <iostream>\nusing namespace std;\nint main() {\n    double bmi = 22.5;\n    if (bmi >= 25) cout << \"비만\" << endl;\n    else if (bmi >= 23) cout << \"과체중\" << endl;\n    else cout << \"정상\" << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`double` 변수 `weight = 70`, `height = 1.75` 로 BMI(`weight / (height * height)`)를 구하고, 25 이상이면 `비만`, 23 이상이면 `과체중`, 그 미만이면 `정상`을 출력하세요.\n\n**통과 기준**\n- BMI 계산식을 직접 사용할 것 (결과를 미리 계산해서 숫자로 쓰면 안 돼요)\n- 출력: `정상`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double weight = 70;\n    double height = 1.75;\n    // bmi를 계산하고 판정해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "정상",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
