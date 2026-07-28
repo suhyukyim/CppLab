@@ -126,7 +126,7 @@ Expected: `OK stdout:\nsmoke test` — 이게 나오면 하네스가 정상 동�
           "id": "ch04-p01",
           "title": "도전 ★★ BMI 등급 판정",
           "description": "`if`/`else if`를 실전 계산에 조합해 보는 도전이에요.\n\nBMI(체질량지수) = 몸무게(kg) ÷ (키(m) × 키(m))",
-          "exampleCode": "#include <iostream>\nusing namespace std;\nint main() {\n    double bmi = 22.5;\n    if (bmi >= 25) cout << \"비만\" << endl;\n    else if (bmi >= 23) cout << \"과체중\" << endl;\n    else cout << \"정상\" << endl;\n    return 0;\n}",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double bmi = 26.0;\n    if (bmi >= 25) {\n        cout << \"비만\" << endl;\n    } else if (bmi >= 23) {\n        cout << \"과체중\" << endl;\n    } else {\n        cout << \"정상\" << endl;\n    }\n    return 0;\n}",
           "exercise": {
             "prompt": "`double` 변수 `weight = 70`, `height = 1.75` 로 BMI(`weight / (height * height)`)를 구하고, 25 이상이면 `비만`, 23 이상이면 `과체중`, 그 미만이면 `정상`을 출력하세요.\n\n**통과 기준**\n- BMI 계산식을 직접 사용할 것 (결과를 미리 계산해서 숫자로 쓰면 안 돼요)\n- 출력: `정상`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double weight = 70;\n    double height = 1.75;\n    // bmi를 계산하고 판정해 출력하세요\n\n    return 0;\n}",

@@ -219,7 +219,7 @@
           "id": "ch04-p01",
           "title": "도전 ★★ BMI 등급 판정",
           "description": "`if`/`else if`를 실전 계산에 조합해 보는 도전이에요.\n\nBMI(체질량지수) = 몸무게(kg) ÷ (키(m) × 키(m))",
-          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double bmi = 22.5;\n    if (bmi >= 25) {\n        cout << \"비만\" << endl;\n    } else if (bmi >= 23) {\n        cout << \"과체중\" << endl;\n    } else {\n        cout << \"정상\" << endl;\n    }\n    return 0;\n}",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double bmi = 26.0;\n    if (bmi >= 25) {\n        cout << \"비만\" << endl;\n    } else if (bmi >= 23) {\n        cout << \"과체중\" << endl;\n    } else {\n        cout << \"정상\" << endl;\n    }\n    return 0;\n}",
           "exercise": {
             "prompt": "`double` 변수 `weight = 70`, `height = 1.75` 로 BMI(`weight / (height * height)`)를 구하고, 25 이상이면 `비만`, 23 이상이면 `과체중`, 그 미만이면 `정상`을 출력하세요.\n\n**통과 기준**\n- BMI 계산식을 직접 사용할 것 (결과를 미리 계산해서 숫자로 쓰면 안 돼요)\n- 출력: `정상`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double weight = 70;\n    double height = 1.75;\n    // bmi를 계산하고 판정해 출력하세요\n\n    return 0;\n}",
@@ -236,7 +236,7 @@
         {
           "id": "ch05-l01",
           "title": "for문",
-          "description": "`for (초기값; 조건; 증감) { ... }` 은 정해진 횟수만큼 반복해요. 파이썬의 `for i in range(n):` 과 같은 역할을 하지만, C++엔 `range()`가 없어서 초기값·조건·증감을 직접 다 써야 해요.\n\n예: `for (int i = 1; i <= 5; i++)` 는 파이썬의 `for i in range(1, 6):` 과 같아요 (5까지 포함하려면 `<=` 를 씀).",
+          "description": "`for (초기값; 조건; 증감) { ... }` 은 정해진 횟수만큼 반복해요. 파이썬의 `for i in range(n):` 과 같은 역할을 하지만, ⚠️ C++엔 `range()`가 없어서 초기값·조건·증감을 직접 다 써야 해요.\n\n예: `for (int i = 1; i <= 5; i++)` 는 파이썬의 `for i in range(1, 6):` 과 같아요 (5까지 포함하려면 `<=` 를 씀).",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "for문으로 1부터 10까지의 합을 `sum` 변수에 누적한 뒤 출력하세요.",
@@ -287,7 +287,7 @@
           "description": "for문 안에 for문을 넣으면(중첩 반복) 표 같은 데이터를 만들 수 있어요. 이번엔 한 단만 뽑아서 연습해요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 2; i++) {\n        for (int j = 1; j <= 3; j++) {\n            cout << i * j << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
           "exercise": {
-            "prompt": "`int dan = 7;` 의 구구단을 1단부터 9까지 `7 x 1 = 7` 형식으로 한 줄씩 출력하세요.\n\n**통과 기준**\n- for문을 사용할 것\n- 9줄 출력, 형식: `7 x N = 결과`",
+            "prompt": "`int dan = 7;` 의 구구단을 1부터 9까지 `7 x 1 = 7` 형식으로 한 줄씩 출력하세요.\n\n**통과 기준**\n- for문을 사용할 것\n- 9줄 출력, 형식: `7 x N = 결과`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int dan = 7;\n    // for문으로 구구단을 출력하세요\n\n    return 0;\n}",
             "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63",
             "checkType": "output"
@@ -302,7 +302,7 @@
         {
           "id": "ch06-l01",
           "title": "배열 기초",
-          "description": "배열은 같은 자료형의 값을 여러 개 나란히 담는 상자예요. `int scores[5] = {90, 85, 100, 70, 95};` 처럼 크기와 초깃값을 함께 정해요. 파이썬 리스트와 비슷하지만, **크기가 고정**되고 **한 가지 자료형만** 담을 수 있어요.\n\n인덱스는 파이썬처럼 0부터 시작해요. `sizeof(배열) / sizeof(배열[0])` 으로 배열의 원소 개수를 구할 수 있어요.",
+          "description": "배열은 같은 자료형의 값을 여러 개 나란히 담는 상자예요. `int scores[5] = {90, 85, 100, 70, 95};` 처럼 크기와 초깃값을 함께 정해요. ⚠️ 파이썬 리스트와 비슷하지만, **크기가 고정**되고 **한 가지 자료형만** 담을 수 있어요.\n\n인덱스는 파이썬처럼 0부터 시작해요. `sizeof(배열) / sizeof(배열[0])` 으로 배열의 원소 개수를 구할 수 있어요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[5] = {90, 85, 100, 70, 95};\n    cout << scores[0] << \" \" << scores[2] << endl;\n    scores[1] = 88;\n    cout << scores[1] << endl;\n    cout << sizeof(scores) / sizeof(scores[0]) << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "`int nums[5] = {1, 2, 3, 4, 5};` 를 만들고, for문으로 모든 원소를 더해 `sum` 에 담아 출력하세요.",
@@ -326,7 +326,7 @@
         {
           "id": "ch06-l03",
           "title": "<cstring> 문자열 함수",
-          "description": "`<cstring>` 헤더는 char 배열(문자열)을 다루는 함수를 모아둔 표준 라이브러리예요.\n\n- `strlen(문자열)` — 길이를 구해요 (파이썬의 `len()`)\n- `strcat(문자열1, 문자열2)` — 문자열2를 문자열1 뒤에 이어 붙여요 (문자열1의 공간이 충분해야 해요)\n- `strcmp(문자열1, 문자열2)` — 같으면 `0`, 다르면 0이 아닌 값을 돌려줘요 (파이썬의 `==` 대신 씀 — char 배열은 `==`로 비교하면 안 돼요!)",
+          "description": "`<cstring>` 헤더는 char 배열(문자열)을 다루는 함수를 모아둔 표준 라이브러리예요.\n\n- `strlen(문자열)` — 길이를 구해요 (파이썬의 `len()`)\n- `strcat(문자열1, 문자열2)` — 문자열2를 문자열1 뒤에 이어 붙여요 (문자열1의 공간이 충분해야 해요)\n- `strcmp(문자열1, 문자열2)` — 같으면 `0`, 다르면 0이 아닌 값을 돌려줘요 (파이썬의 `==` 대신 씀 — ⚠️ char 배열은 `==`로 비교하면 안 돼요!)",
           "exampleCode": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char name[20] = \"hello\";\n    cout << strlen(name) << endl;\n    strcat(name, \" world\");\n    cout << name << endl;\n    cout << strcmp(\"abc\", \"abc\") << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "`char word[20] = \"cat\";` 의 길이를 출력하고, `strcmp` 로 `\"cat\"` 과 같은지 검사해 같으면 `일치`, 다르면 `불일치` 를 출력하세요.",
@@ -351,7 +351,7 @@
           "id": "ch06-p01",
           "title": "도전 ★★★ 특정 값 개수 세기",
           "description": "배열 순회로 원하는 조건을 만족하는 원소의 **개수**를 세는 도전이에요. 최댓값 찾기와 패턴이 비슷해요 — 후보 변수 대신 카운터 변수를 0으로 시작해서 조건에 맞을 때마다 늘려요.",
-          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {4, 8, 15, 16, 23};\n    int target = 15;\n    int foundIndex = -1;\n    for (int i = 0; i < 5; i++) {\n        if (nums[i] == target) {\n            foundIndex = i;\n        }\n    }\n    cout << foundIndex << endl;\n    return 0;\n}",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {15, 4, 15, 8, 15};\n    int target = 15;\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        if (nums[i] == target) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "`int scores[7] = {88, 92, 76, 100, 65, 92, 81};` 에서 92점을 받은 학생이 몇 명인지 세어 출력하세요.\n\n**통과 기준**\n- for문으로 배열을 순회하며 셀 것\n- 출력: `2`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[7] = {88, 92, 76, 100, 65, 92, 81};\n    int target = 92;\n    int count = 0;\n    // count를 세어 출력하세요\n\n    return 0;\n}",

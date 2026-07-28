@@ -32,7 +32,10 @@ test("레슨: 필수 필드, id 규칙, 중복 없음, 연습 문제 스키마",
       assert.equal(typeof ex.starterCode, "string");
       assert.ok(["ran", "output"].includes(ex.checkType), `${l.id} checkType`);
       if (ex.checkType === "output") {
-        assert.ok(typeof ex.expectedOutput === "string" && ex.expectedOutput.length > 0);
+        assert.ok(
+          typeof ex.expectedOutput === "string" && ex.expectedOutput.length > 0,
+          `${l.id} 예상 출력 없음`
+        );
       } else {
         assert.equal(ex.expectedOutput, null);
       }
