@@ -228,6 +228,72 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch05",
+      "title": "5. 반복문",
+      "lessons": [
+        {
+          "id": "ch05-l01",
+          "title": "for문",
+          "description": "`for (초기값; 조건; 증감) { ... }` 은 정해진 횟수만큼 반복해요. 파이썬의 `for i in range(n):` 과 같은 역할을 하지만, C++엔 `range()`가 없어서 초기값·조건·증감을 직접 다 써야 해요.\n\n예: `for (int i = 1; i <= 5; i++)` 는 파이썬의 `for i in range(1, 6):` 과 같아요 (5까지 포함하려면 `<=` 를 씀).",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "for문으로 1부터 10까지의 합을 `sum` 변수에 누적한 뒤 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n    // for문으로 1~10까지 더하세요\n\n    cout << sum << endl;\n    return 0;\n}",
+            "expectedOutput": "55",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-l02",
+          "title": "while문",
+          "description": "`while (조건) { ... }` 은 조건이 참인 동안 반복해요. 파이썬의 `while` 과 개념은 똑같지만, 조건을 괄호로 감싸야 해요.\n\nfor문과 달리 반복 횟수가 미리 정해지지 않은 경우(예: 조건을 만족할 때까지)에 자주 써요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 1;\n    while (i <= 5) {\n        cout << i << \" \";\n        i++;\n    }\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int n = 5;` 에서 시작해, while문으로 n을 출력하고 1씩 줄이는 걸 n이 0보다 큰 동안 반복하세요 (카운트다운).",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 5;\n    // while문으로 카운트다운하세요\n\n    cout << endl;\n    return 0;\n}",
+            "expectedOutput": "5 4 3 2 1",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-l03",
+          "title": "do-while문",
+          "description": "`do { ... } while (조건);` 은 몸통을 **먼저 한 번 실행한 뒤에** 조건을 검사해요. `while`과 반대 순서라, 조건이 처음부터 거짓이어도 몸통은 최소 한 번은 실행돼요. 파이썬에는 없는 문법이에요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 1;\n    do {\n        cout << i << \" \";\n        i++;\n    } while (i <= 3);\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int n = 10;` 에서, do-while문으로 `n`을 출력하고 1을 더하는 걸 `n < 10` 인 동안 반복하세요. (n이 이미 10이라 조건은 처음부터 거짓이지만, do-while이라 몸통은 딱 한 번 실행돼야 해요)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 10;\n    // do-while로 n을 출력하세요 (조건: n < 10)\n\n    return 0;\n}",
+            "expectedOutput": "10",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-l04",
+          "title": "break와 continue",
+          "description": "`break`는 반복문을 즉시 빠져나가고, `continue`는 이번 반복만 건너뛰고 다음 반복으로 넘어가요. 파이썬과 이름·동작이 완전히 같아요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) continue;\n        if (i > 7) break;\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "1부터 20까지 숫자 중 3의 배수는 건너뛰고(continue), 15보다 크면 반복을 멈추도록(break) for문을 작성해 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // for문 + continue + break로 출력하세요\n\n    cout << endl;\n    return 0;\n}",
+            "expectedOutput": "1 2 4 5 7 8 10 11 13 14",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-p01",
+          "title": "도전 ★★★ 구구단 한 단 출력",
+          "description": "for문 안에 for문을 넣으면(중첩 반복) 표 같은 데이터를 만들 수 있어요. 이번엔 한 단만 뽑아서 연습해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 2; i++) {\n        for (int j = 1; j <= 3; j++) {\n            cout << i * j << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int dan = 7;` 의 구구단을 1단부터 9까지 `7 x 1 = 7` 형식으로 한 줄씩 출력하세요.\n\n**통과 기준**\n- for문을 사용할 것\n- 9줄 출력, 형식: `7 x N = 결과`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int dan = 7;\n    // for문으로 구구단을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
