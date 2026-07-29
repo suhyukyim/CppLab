@@ -174,6 +174,192 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch04",
+      "title": "4. 조건문",
+      "lessons": [
+        {
+          "id": "ch04-l01",
+          "title": "if/else",
+          "description": "`if (조건) { ... } else { ... }` 는 조건이 참이면 if 블록을, 거짓이면 else 블록을 실행해요. 파이썬의 `if:`/`else:` 와 같은 역할이지만, 조건을 **괄호**로 감싸고 블록은 **중괄호**로 묶는다는 점이 달라요 (콜론과 들여쓰기가 아니에요).",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 85;\n    if (score >= 60) {\n        cout << \"합격\" << endl;\n    } else {\n        cout << \"불합격\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `age`에 20을 담고, 18 이상이면 `성인`, 아니면 `미성년자`를 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age = 20;\n    // if/else로 판정해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "성인",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch04-l02",
+          "title": "else if 체인",
+          "description": "조건을 여러 개 순서대로 검사하려면 `else if`를 이어 써요. 파이썬의 `elif` 와 같은 역할이에요.\n\n위에서부터 차례로 검사해서 **처음 참이 되는 조건**의 블록만 실행돼요 — 그래서 등급처럼 구간을 나눌 때는 큰 값부터 검사하는 게 안전해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 75;\n    if (score >= 90) {\n        cout << \"A\" << endl;\n    } else if (score >= 80) {\n        cout << \"B\" << endl;\n    } else if (score >= 70) {\n        cout << \"C\" << endl;\n    } else {\n        cout << \"F\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `temp`에 28을 담고, 30 이상이면 `더움`, 20 이상이면 `적당`, 그 미만이면 `추움`을 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int temp = 28;\n    // else if 체인으로 판정해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "적당",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch04-l03",
+          "title": "switch",
+          "description": "`switch (식) { case 값: ...; break; default: ...; }` 은 하나의 값을 여러 경우와 비교할 때 `else if` 체인보다 깔끔하게 쓸 수 있어요. 파이썬에는 없는 문법이에요.\n\n⚠️ **흔한 함정**: `case` 블록 끝에 `break`를 빠뜨리면, 다음 `case`로 실행이 그대로 흘러내려가요(fall-through)! 이 성질을 역이용하면 여러 `case`를 묶어서 같은 동작을 시킬 수도 있어요 (예제 참고).",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int day = 3;\n    switch (day) {\n        case 1:\n            cout << \"월요일\" << endl;\n            break;\n        case 2:\n            cout << \"화요일\" << endl;\n            break;\n        case 3:\n            cout << \"수요일\" << endl;\n            break;\n        default:\n            cout << \"잘 모르겠어요\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int` 변수 `month`에 1을 담고, switch로 계절을 출력하세요: 12·1·2월은 `겨울`, 그 외는 `다른 계절`. (`case`를 이어 써서 break 없이 묶으면 세 달을 한 번에 처리할 수 있어요)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int month = 1;\n    // switch로 계절을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "겨울",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch04-p01",
+          "title": "도전 ★★ BMI 등급 판정",
+          "description": "`if`/`else if`를 실전 계산에 조합해 보는 도전이에요.\n\nBMI(체질량지수) = 몸무게(kg) ÷ (키(m) × 키(m))",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double bmi = 26.0;\n    if (bmi >= 25) {\n        cout << \"비만\" << endl;\n    } else if (bmi >= 23) {\n        cout << \"과체중\" << endl;\n    } else {\n        cout << \"정상\" << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`double` 변수 `weight = 70`, `height = 1.75` 로 BMI(`weight / (height * height)`)를 구하고, 25 이상이면 `비만`, 23 이상이면 `과체중`, 그 미만이면 `정상`을 출력하세요.\n\n**통과 기준**\n- BMI 계산식을 직접 사용할 것 (결과를 미리 계산해서 숫자로 쓰면 안 돼요)\n- 출력: `정상`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double weight = 70;\n    double height = 1.75;\n    // bmi를 계산하고 판정해 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "정상",
+            "checkType": "output"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "5. 반복문",
+      "lessons": [
+        {
+          "id": "ch05-l01",
+          "title": "for문",
+          "description": "`for (초기값; 조건; 증감) { ... }` 은 정해진 횟수만큼 반복해요. 파이썬의 `for i in range(n):` 과 같은 역할을 하지만, ⚠️ C++엔 `range()`가 없어서 초기값·조건·증감을 직접 다 써야 해요.\n\n예: `for (int i = 1; i <= 5; i++)` 는 파이썬의 `for i in range(1, 6):` 과 같아요 (5까지 포함하려면 `<=` 를 씀).",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "for문으로 1부터 10까지의 합을 `sum` 변수에 누적한 뒤 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n    // for문으로 1~10까지 더하세요\n\n    cout << sum << endl;\n    return 0;\n}",
+            "expectedOutput": "55",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-l02",
+          "title": "while문",
+          "description": "`while (조건) { ... }` 은 조건이 참인 동안 반복해요. 파이썬의 `while` 과 개념은 똑같지만, 조건을 괄호로 감싸야 해요.\n\nfor문과 달리 반복 횟수가 미리 정해지지 않은 경우(예: 조건을 만족할 때까지)에 자주 써요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 1;\n    while (i <= 5) {\n        cout << i << \" \";\n        i++;\n    }\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int n = 5;` 에서 시작해, while문으로 n을 출력하고 1씩 줄이는 걸 n이 0보다 큰 동안 반복하세요 (카운트다운).",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 5;\n    // while문으로 카운트다운하세요\n\n    cout << endl;\n    return 0;\n}",
+            "expectedOutput": "5 4 3 2 1",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-l03",
+          "title": "do-while문",
+          "description": "`do { ... } while (조건);` 은 몸통을 **먼저 한 번 실행한 뒤에** 조건을 검사해요. `while`과 반대 순서라, 조건이 처음부터 거짓이어도 몸통은 최소 한 번은 실행돼요. 파이썬에는 없는 문법이에요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 1;\n    do {\n        cout << i << \" \";\n        i++;\n    } while (i <= 3);\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int n = 10;` 에서, do-while문으로 `n`을 출력하고 1을 더하는 걸 `n < 10` 인 동안 반복하세요. (n이 이미 10이라 조건은 처음부터 거짓이지만, do-while이라 몸통은 딱 한 번 실행돼야 해요)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 10;\n    // do-while로 n을 출력하세요 (조건: n < 10)\n\n    return 0;\n}",
+            "expectedOutput": "10",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-l04",
+          "title": "break와 continue",
+          "description": "`break`는 반복문을 즉시 빠져나가고, `continue`는 이번 반복만 건너뛰고 다음 반복으로 넘어가요. 파이썬과 이름·동작이 완전히 같아요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) continue;\n        if (i > 7) break;\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "1부터 20까지 숫자 중 3의 배수는 건너뛰고(continue), 15보다 크면 반복을 멈추도록(break) for문을 작성해 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // for문 + continue + break로 출력하세요\n\n    cout << endl;\n    return 0;\n}",
+            "expectedOutput": "1 2 4 5 7 8 10 11 13 14",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch05-p01",
+          "title": "도전 ★★★ 구구단 한 단 출력",
+          "description": "for문 안에 for문을 넣으면(중첩 반복) 표 같은 데이터를 만들 수 있어요. 이번엔 한 단만 뽑아서 연습해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 2; i++) {\n        for (int j = 1; j <= 3; j++) {\n            cout << i * j << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int dan = 7;` 의 구구단을 1부터 9까지 `7 x 1 = 7` 형식으로 한 줄씩 출력하세요.\n\n**통과 기준**\n- for문을 사용할 것\n- 9줄 출력, 형식: `7 x N = 결과`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int dan = 7;\n    // for문으로 구구단을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63",
+            "checkType": "output"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "6. 배열과 문자열",
+      "lessons": [
+        {
+          "id": "ch06-l01",
+          "title": "배열 기초",
+          "description": "배열은 같은 자료형의 값을 여러 개 나란히 담는 상자예요. `int scores[5] = {90, 85, 100, 70, 95};` 처럼 크기와 초깃값을 함께 정해요. ⚠️ 파이썬 리스트와 비슷하지만, **크기가 고정**되고 **한 가지 자료형만** 담을 수 있어요.\n\n인덱스는 파이썬처럼 0부터 시작해요. `sizeof(배열) / sizeof(배열[0])` 으로 배열의 원소 개수를 구할 수 있어요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[5] = {90, 85, 100, 70, 95};\n    cout << scores[0] << \" \" << scores[2] << endl;\n    scores[1] = 88;\n    cout << scores[1] << endl;\n    cout << sizeof(scores) / sizeof(scores[0]) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int nums[5] = {1, 2, 3, 4, 5};` 를 만들고, for문으로 모든 원소를 더해 `sum` 에 담아 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {1, 2, 3, 4, 5};\n    int sum = 0;\n    // for문으로 합을 구하세요\n\n    cout << sum << endl;\n    return 0;\n}",
+            "expectedOutput": "15",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-l02",
+          "title": "char 배열로 문자열 만들기",
+          "description": "CppLab이 쓰는 C++ 서브셋은 `std::string`을 지원하지 않아요. 대신 **char 배열**로 여러 글자를 담아요: `char name[20] = \"CppLab\";` 처럼 큰따옴표로 초기화하면 문자들이 배열에 순서대로 들어가요.\n\n`cout << name` 처럼 char 배열을 통째로 출력하면 담긴 글자가 전부 나와요. 배열이라서 `name[0]` 처럼 인덱스로 한 글자씩 꺼낼 수도 있어요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char name[20] = \"CppLab\";\n    cout << name << endl;\n    cout << name[0] << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`char greeting[30] = \"hello cpp\";` 를 만들고 전체를 출력한 뒤, 7번째 글자(인덱스 6, `c`)를 따로 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char greeting[30] = \"hello cpp\";\n    // 전체 출력 후 greeting[6]을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "hello cpp\nc",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-l03",
+          "title": "<cstring> 문자열 함수",
+          "description": "`<cstring>` 헤더는 char 배열(문자열)을 다루는 함수를 모아둔 표준 라이브러리예요.\n\n- `strlen(문자열)` — 길이를 구해요 (파이썬의 `len()`)\n- `strcat(문자열1, 문자열2)` — 문자열2를 문자열1 뒤에 이어 붙여요 (문자열1의 공간이 충분해야 해요)\n- `strcmp(문자열1, 문자열2)` — 같으면 `0`, 다르면 0이 아닌 값을 돌려줘요 (파이썬의 `==` 대신 씀 — ⚠️ char 배열은 `==`로 비교하면 안 돼요!)",
+          "exampleCode": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char name[20] = \"hello\";\n    cout << strlen(name) << endl;\n    strcat(name, \" world\");\n    cout << name << endl;\n    cout << strcmp(\"abc\", \"abc\") << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`char word[20] = \"cat\";` 의 길이를 출력하고, `strcmp` 로 `\"cat\"` 과 같은지 검사해 같으면 `일치`, 다르면 `불일치` 를 출력하세요.",
+            "starterCode": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char word[20] = \"cat\";\n    // strlen과 strcmp를 사용하세요\n\n    return 0;\n}",
+            "expectedOutput": "3\n일치",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-l04",
+          "title": "배열 순회 응용 — 최댓값 찾기",
+          "description": "배열을 처음부터 끝까지 훑으면서 값을 비교·누적하면 최댓값, 최솟값, 합계 같은 통계를 구할 수 있어요.\n\n요령: **첫 번째 원소를 정답 후보로 미리 정해두고**, 나머지 원소들과 하나씩 비교하며 후보를 갱신해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {3, 7, 2, 9, 4};\n    int maxVal = nums[0];\n    for (int i = 1; i < 5; i++) {\n        if (nums[i] > maxVal) {\n            maxVal = nums[i];\n        }\n    }\n    cout << maxVal << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int nums[6] = {12, 45, 3, 89, 22, 67};` 에서 최솟값을 찾아 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[6] = {12, 45, 3, 89, 22, 67};\n    // 최솟값을 찾아 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "3",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch06-p01",
+          "title": "도전 ★★★ 특정 값 개수 세기",
+          "description": "배열 순회로 원하는 조건을 만족하는 원소의 **개수**를 세는 도전이에요. 최댓값 찾기와 패턴이 비슷해요 — 후보 변수 대신 카운터 변수를 0으로 시작해서 조건에 맞을 때마다 늘려요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nums[5] = {15, 4, 15, 8, 15};\n    int target = 15;\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        if (nums[i] == target) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int scores[7] = {88, 92, 76, 100, 65, 92, 81};` 에서 92점을 받은 학생이 몇 명인지 세어 출력하세요.\n\n**통과 기준**\n- for문으로 배열을 순회하며 셀 것\n- 출력: `2`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[7] = {88, 92, 76, 100, 65, 92, 81};\n    int target = 92;\n    int count = 0;\n    // count를 세어 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "2",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
