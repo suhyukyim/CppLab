@@ -429,7 +429,7 @@
           "id": "ch07-p01",
           "title": "도전 ★★★ 최대공약수(GCD)",
           "description": "재귀를 실전 알고리즘에 적용해 보는 도전이에요. **유클리드 호제법**: 두 수 `a`, `b`의 최대공약수는 `b`가 0이면 `a`이고, 그렇지 않으면 `gcd(b, a % b)`와 같아요 — 이 정의를 그대로 재귀 함수로 옮기면 돼요.",
-          "exampleCode": "#include <iostream>\nusing namespace std;\nint power(int base, int exp) {\n    if (exp == 0) return 1;\n    return base * power(base, exp - 1);\n}\nint main() {\n    cout << power(2, 5) << endl;\n    return 0;\n}",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint power(int base, int exp) {\n    if (exp == 0) return 1;\n    return base * power(base, exp - 1);\n}\n\nint main() {\n    cout << power(2, 5) << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "재귀 함수 `gcd(int a, int b)`를 만들어 유클리드 호제법으로 최대공약수를 구하세요 (기저 조건: `b`가 0이면 `a`를 반환, 아니면 `gcd(b, a % b)`를 재귀 호출). main에서 `gcd(48, 18)`의 결과를 출력하세요.\n\n**통과 기준**\n- 재귀 호출을 사용할 것 (반복문으로 풀면 안 돼요)\n- 출력: `6`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    // 여기를 채우세요 (기저 조건 + 재귀 호출)\n}\n\nint main() {\n    cout << gcd(48, 18) << endl;\n    return 0;\n}",
