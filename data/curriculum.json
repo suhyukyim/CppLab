@@ -570,6 +570,60 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch10",
+      "title": "10. 함수 포인터",
+      "lessons": [
+        {
+          "id": "ch10-l01",
+          "title": "함수 포인터 선언과 호출",
+          "description": "함수도 메모리에 자리를 차지하기 때문에 주소를 가져요. 이 주소를 담는 게 함수 포인터예요. `int (*op)(int, int) = &add;`는 \"매개변수 두 개(int,int)를 받아 int를 반환하는 함수를 가리키는 포인터 op를 만들고, add 함수의 주소를 담아라\"라는 뜻이에요.\n\n담아둔 함수는 `op(3, 4)`처럼 보통 함수처럼 호출할 수 있어요.\n\n⚠️ 흔한 함정: `int (*op)(int, int) = add;`처럼 `&`를 빼먹으면 JSCPP가 캐스팅 에러를 내요 — 함수 포인터에 대입할 때는 반드시 `&함수이름`을 써야 해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int (*op)(int, int) = &add;\n    cout << op(3, 4) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "매개변수 두 개를 곱해 반환하는 함수 `multiply(int a, int b)`를 만들고, 함수 포인터 `op`가 이 함수를 가리키게 한 뒤 `op(5, 6)`을 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint multiply(int a, int b) {\n    // 여기를 채우세요\n}\n\nint main() {\n    int (*op)(int, int) = &multiply;\n    cout << op(5, 6) << endl;\n    return 0;\n}",
+            "expectedOutput": "30",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch10-l02",
+          "title": "함수 포인터 재대입",
+          "description": "함수 포인터는 변수이기 때문에, 같은 변수에 다른 함수를 다시 담아 실행할 함수를 바꿀 수 있어요. `op = &sub;`처럼 대입만 바꾸면 `op(...)` 호출이 이제 다른 함수를 실행해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint add(int a, int b) { return a + b; }\nint sub(int a, int b) { return a - b; }\n\nint main() {\n    int (*op)(int, int) = &add;\n    cout << op(10, 3) << endl;\n    op = &sub;\n    cout << op(10, 3) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "두 수 중 큰 값을 반환하는 `maxTwo(int a, int b)`와 작은 값을 반환하는 `minTwo(int a, int b)`를 만드세요. 함수 포인터 `op`에 먼저 `maxTwo`를 담아 `op(8, 3)`을 출력하고, `op`에 `minTwo`를 다시 담아 `op(8, 3)`을 한 번 더 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint maxTwo(int a, int b) {\n    // 여기를 채우세요\n}\n\nint minTwo(int a, int b) {\n    // 여기를 채우세요\n}\n\nint main() {\n    int (*op)(int, int) = &maxTwo;\n    cout << op(8, 3) << endl;\n    op = &minTwo;\n    cout << op(8, 3) << endl;\n    return 0;\n}",
+            "expectedOutput": "8\n3",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch10-l03",
+          "title": "함수 포인터를 매개변수로 (콜백)",
+          "description": "함수 포인터를 다른 함수의 매개변수로 받으면, \"어떤 연산을 할지\"를 함수 밖에서 정해서 넘겨줄 수 있어요 — 이런 패턴을 콜백이라고 불러요. `int calc(int (*op)(int, int), int x, int y)`는 연산 함수와 값 두 개를 받아 `op(x, y)`를 실행해요.\n\n파이썬에서 함수를 다른 함수의 인자로 넘기는 것(`def calc(op, x, y): return op(x, y)`)과 개념은 같지만, C++은 매개변수의 타입(`int (*)(int, int)`)을 정확히 명시해야 해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint add(int a, int b) { return a + b; }\n\nint calc(int (*op)(int, int), int x, int y) {\n    return op(x, y);\n}\n\nint main() {\n    cout << calc(&add, 3, 4) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "두 수를 빼는 함수 `subtract(int a, int b)`를 만들고, 함수 포인터를 매개변수로 받는 `apply(int (*op)(int, int), int x, int y)` 함수를 만들어 `op(x, y)`를 반환하게 하세요. main에서 `apply(&subtract, 10, 4)`의 결과를 출력하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint subtract(int a, int b) {\n    // 여기를 채우세요\n}\n\nint apply(int (*op)(int, int), int x, int y) {\n    // 여기를 채우세요\n}\n\nint main() {\n    cout << apply(&subtract, 10, 4) << endl;\n    return 0;\n}",
+            "expectedOutput": "6",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch10-p01",
+          "title": "도전 ★★★ 미니 계산기",
+          "description": "콜백 패턴을 응용해 미니 계산기를 만들어 봐요. `add`, `sub`, `mul` 세 함수를 만들고, 함수 포인터를 매개변수로 받는 `calc` 함수 하나로 세 가지 연산을 모두 처리해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint add(int a, int b) { return a + b; }\n\nint calc(int (*op)(int, int), int x, int y) {\n    return op(x, y);\n}\n\nint main() {\n    cout << calc(&add, 3, 4) << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`add`, `sub`, `mul` 세 함수(각각 덧셈·뺄셈·곱셈)를 만들고, `calc(int (*op)(int, int), int x, int y)` 함수로 `calc(&add, 6, 2)`, `calc(&sub, 6, 2)`, `calc(&mul, 6, 2)`를 순서대로 출력하세요.\n\n**통과 기준**\n- 세 함수 모두 `calc`를 통해 호출할 것\n- 출력: `8`, `4`, `12` (세 줄)",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint add(int a, int b) {\n    // 여기를 채우세요\n}\n\nint sub(int a, int b) {\n    // 여기를 채우세요\n}\n\nint mul(int a, int b) {\n    // 여기를 채우세요\n}\n\nint calc(int (*op)(int, int), int x, int y) {\n    return op(x, y);\n}\n\nint main() {\n    cout << calc(&add, 6, 2) << endl;\n    cout << calc(&sub, 6, 2) << endl;\n    cout << calc(&mul, 6, 2) << endl;\n    return 0;\n}",
+            "expectedOutput": "8\n4\n12",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
