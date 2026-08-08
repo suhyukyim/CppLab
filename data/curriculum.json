@@ -446,7 +446,7 @@
         {
           "id": "ch08-l01",
           "title": "주소와 포인터",
-          "description": "변수는 메모리 어딘가에 저장되는데, 그 저장 위치를 \"주소\"라고 해요. `&변수` 는 그 변수의 주소를 얻는 연산자예요.\n\n포인터는 이 주소를 담는 특별한 변수예요. `int* p = &x;` 는 \"int를 가리키는 포인터 p를 만들고, x의 주소를 담아라\"라는 뜻이에요. `*p`(역참조)로 포인터가 가리키는 값을 읽을 수 있어요.\n\n⚠️ CppLab 환경에서는 `cout`으로 주소값 자체(`&x`)를 출력할 수 없어요 — 항상 `*p`로 가리키는 값을 확인하세요.",
+          "description": "변수는 메모리 어딘가에 저장되는데, 그 저장 위치를 \"주소\"라고 해요. 파이썬에는 변수의 메모리 주소를 직접 다루는 문법이 없어요 — 포인터는 C++에서 새로 배우는 개념이에요. `&변수` 는 그 변수의 주소를 얻는 연산자예요.\n\n포인터는 이 주소를 담는 특별한 변수예요. `int* p = &x;` 는 \"int를 가리키는 포인터 p를 만들고, x의 주소를 담아라\"라는 뜻이에요. `*p`(역참조)로 포인터가 가리키는 값을 읽을 수 있어요.\n\n⚠️ CppLab 환경에서는 `cout`으로 주소값 자체(`&x`)를 출력할 수 없어요 — 항상 `*p`로 가리키는 값을 확인하세요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10;\n    int* p = &x;\n    cout << x << endl;\n    cout << *p << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "`int` 변수 `y`에 42를 담고, 포인터 `p`가 `y`를 가리키게 만든 뒤 `*p`를 출력해 보세요.",
@@ -578,7 +578,7 @@
         {
           "id": "ch10-l01",
           "title": "함수 포인터 선언과 호출",
-          "description": "함수도 메모리에 자리를 차지하기 때문에 주소를 가져요. 이 주소를 담는 게 함수 포인터예요. `int (*op)(int, int) = &add;`는 \"매개변수 두 개(int,int)를 받아 int를 반환하는 함수를 가리키는 포인터 op를 만들고, add 함수의 주소를 담아라\"라는 뜻이에요.\n\n담아둔 함수는 `op(3, 4)`처럼 보통 함수처럼 호출할 수 있어요.\n\n⚠️ 흔한 함정: `int (*op)(int, int) = add;`처럼 `&`를 빼먹으면 JSCPP가 캐스팅 에러를 내요 — 함수 포인터에 대입할 때는 반드시 `&함수이름`을 써야 해요.",
+          "description": "8장에서 배운 포인터처럼, 함수도 메모리에 자리를 차지하기 때문에 주소를 가져요. 이 주소를 담는 게 함수 포인터예요. `int (*op)(int, int) = &add;`는 \"매개변수 두 개(int,int)를 받아 int를 반환하는 함수를 가리키는 포인터 op를 만들고, add 함수의 주소를 담아라\"라는 뜻이에요.\n\n담아둔 함수는 `op(3, 4)`처럼 보통 함수처럼 호출할 수 있어요.\n\n⚠️ 흔한 함정: `int (*op)(int, int) = add;`처럼 `&`를 빼먹으면 JSCPP가 캐스팅 에러를 내요 — 함수 포인터에 대입할 때는 반드시 `&함수이름`을 써야 해요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int (*op)(int, int) = &add;\n    cout << op(3, 4) << endl;\n    return 0;\n}",
           "exercise": {
             "prompt": "매개변수 두 개를 곱해 반환하는 함수 `multiply(int a, int b)`를 만들고, 함수 포인터 `op`가 이 함수를 가리키게 한 뒤 `op(5, 6)`을 출력하세요.",
@@ -627,7 +627,7 @@
     },
     {
       "id": "ch11",
-      "title": "11. 표준입출력 심화",
+      "title": "11. 표준 입출력 심화",
       "lessons": [
         {
           "id": "ch11-l01",
@@ -635,7 +635,7 @@
           "description": "`cin >> a >> b;`처럼 `>>`를 이어 쓰면 값 여러 개를 한 번에 읽을 수 있어요. 표준 입력 상자에 공백으로 구분해서 `3 4`처럼 적으면, 첫 번째 값이 `a`에, 두 번째 값이 `b`에 들어가요.\n\n이 레슨을 실행하려면 화면 아래 표준 입력 상자를 펼쳐서 `3 4`를 입력해야 해요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}",
           "exercise": {
-            "prompt": "`int width, height;`를 선언하고 `cin`으로 두 값을 한 번에 읽어 `width * height`를 출력하세요.\n\n💡 표준 입력 상자에 `6 7`을 입력한 뒤 실행하세요.",
+            "prompt": "⚠️ 표준 입력 상자에 이전 값이 남아있다면 지우고, 아래 값으로 새로 입력한 뒤 실행하세요.\n\n`int width, height;`를 선언하고 `cin`으로 두 값을 한 번에 읽어 `width * height`를 출력하세요.\n\n💡 표준 입력 상자에 `6 7`을 입력한 뒤 실행하세요.",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int width, height;\n    // cin으로 두 값을 읽고 곱을 출력하세요\n\n    return 0;\n}",
             "expectedOutput": "42",
             "checkType": "output"
@@ -644,10 +644,10 @@
         {
           "id": "ch11-l02",
           "title": "cin을 여러 줄로 나눠 읽기",
-          "description": "`cin`은 공백뿐 아니라 줄바꿈도 값과 값 사이의 구분자로 봐요. 그래서 `cin >> a;`와 `cin >> b;`를 따로 호출해도, 표준 입력 상자에 값을 줄마다 하나씩 적어두면 순서대로 읽어와요.",
+          "description": "`cin`은 공백뿐 아니라 줄바꿈도 값과 값 사이의 구분자로 봐요. 그래서 `cin >> a;`와 `cin >> b;`를 따로 호출해도, 표준 입력 상자에 값을 줄마다 하나씩 적어두면 순서대로 읽어와요.\n\n이 레슨을 실행하려면 화면 아래 표준 입력 상자를 펼쳐서 `5`와 `6`을 각각 다른 줄에 입력해야 해요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a;\n    int b;\n    cin >> a;\n    cin >> b;\n    cout << a * b << endl;\n    return 0;\n}",
           "exercise": {
-            "prompt": "`int a, b, c;`를 선언하고 `cin`을 세 번 호출해 값을 하나씩 읽은 뒤, 세 값의 합을 출력하세요.\n\n💡 표준 입력 상자에 다음처럼 세 줄로 입력한 뒤 실행하세요:\n```\n10\n20\n30\n```",
+            "prompt": "⚠️ 표준 입력 상자에 이전 값이 남아있다면 지우고, 아래 값으로 새로 입력한 뒤 실행하세요.\n\n`int a, b, c;`를 선언하고 `cin`을 세 번 호출해 값을 하나씩 읽은 뒤, 세 값의 합을 출력하세요.\n\n💡 표준 입력 상자에 다음처럼 세 줄로 입력한 뒤 실행하세요:\n```\n10\n20\n30\n```",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a;\n    int b;\n    int c;\n    // cin을 세 번 호출해 값을 읽으세요\n\n    cout << a + b + c << endl;\n    return 0;\n}",
             "expectedOutput": "60",
             "checkType": "output"
@@ -656,10 +656,10 @@
         {
           "id": "ch11-l03",
           "title": "정수·문자 섞어 읽기",
-          "description": "`cin`은 변수의 자료형에 맞춰 값을 읽기 때문에, 자료형이 다른 값도 한 줄에서 순서대로 읽을 수 있어요. `cin >> a >> op >> b;`에서 `a`가 `int`, `op`가 `char`면, `7 + 3`처럼 입력해도 각자 알맞은 자료형으로 잘 들어가요.",
+          "description": "`cin`은 변수의 자료형에 맞춰 값을 읽기 때문에, 자료형이 다른 값도 한 줄에서 순서대로 읽을 수 있어요. `cin >> a >> op >> b;`에서 `a`가 `int`, `op`가 `char`면, `7 + 3`처럼 입력해도 각자 알맞은 자료형으로 잘 들어가요.\n\n이 레슨을 실행하려면 화면 아래 표준 입력 상자를 펼쳐서 `7 + 3`을 입력해야 해요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a;\n    char op;\n    int b;\n    cin >> a >> op >> b;\n    cout << a << \" \" << op << \" \" << b << endl;\n    return 0;\n}",
           "exercise": {
-            "prompt": "`char grade;`와 `int score;`를 선언하고 `cin`으로 순서대로 읽은 뒤, `score`와 `grade`를 이 순서로(공백으로 구분해) 출력하세요.\n\n💡 표준 입력 상자에 `A 95`를 입력한 뒤 실행하세요.",
+            "prompt": "⚠️ 표준 입력 상자에 이전 값이 남아있다면 지우고, 아래 값으로 새로 입력한 뒤 실행하세요.\n\n`char grade;`와 `int score;`를 선언하고 `cin`으로 순서대로 읽은 뒤, `score`와 `grade`를 이 순서로(공백으로 구분해) 출력하세요.\n\n💡 표준 입력 상자에 `A 95`를 입력한 뒤 실행하세요.",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade;\n    int score;\n    // cin으로 읽고 score, grade 순서로 출력하세요\n\n    return 0;\n}",
             "expectedOutput": "95 A",
             "checkType": "output"
@@ -668,10 +668,10 @@
         {
           "id": "ch11-p01",
           "title": "도전 ★★★ 두 수와 연산자로 계산기 만들기",
-          "description": "`cin`으로 읽은 값과 4장에서 배운 `if`/`else if`를 조합해 진짜 계산기를 만들어 봐요. 연산자를 `char`로 읽어서 `+`, `-`, `*`, `/`와 비교하면 돼요.",
+          "description": "`cin`으로 읽은 값과 4장에서 배운 `if`/`else if`를 조합해 진짜 계산기를 만들어 봐요. 연산자를 `char`로 읽어서 `+`, `-`, `*`, `/`와 비교하면 돼요.\n\n이 예제를 실행하려면 화면 아래 표준 입력 상자를 펼쳐서 `7 + 3`을 입력해야 해요.",
           "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    char op;\n    cin >> a >> op >> b;\n    if (op == '+') {\n        cout << a + b << endl;\n    } else {\n        cout << a - b << endl;\n    }\n    return 0;\n}",
           "exercise": {
-            "prompt": "`int a, b;`와 `char op;`를 `cin`으로 읽어, `op`가 `+`,`-`,`*`,`/` 중 무엇인지에 따라 계산 결과를 출력하는 계산기를 만드세요.\n\n**통과 기준**\n- `if`/`else if` 체인으로 네 가지 연산을 모두 처리할 것\n- 표준 입력 상자에 `20 / 4`를 입력한 뒤 실행\n- 출력: `5`",
+            "prompt": "⚠️ 표준 입력 상자에 이전 값이 남아있다면 지우고, 아래 값으로 새로 입력한 뒤 실행하세요.\n\n`int a, b;`와 `char op;`를 `cin`으로 읽어, `op`가 `+`,`-`,`*`,`/` 중 무엇인지에 따라 계산 결과를 출력하는 계산기를 만드세요.\n\n**통과 기준**\n- `if`/`else if` 체인으로 네 가지 연산을 모두 처리할 것\n- 표준 입력 상자에 `20 / 4`를 입력한 뒤 실행\n- 출력: `5`",
             "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    char op;\n    cin >> a >> op >> b;\n    // op에 따라 계산 결과를 출력하세요\n\n    return 0;\n}",
             "expectedOutput": "5",
             "checkType": "output"

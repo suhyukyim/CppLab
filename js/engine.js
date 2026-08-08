@@ -5,7 +5,9 @@
 // ⚠️ 알아둘 한계 (JSCPP는 "진짜 컴파일러"가 아니라 문법 서브셋 인터프리터):
 // - std::string, std::vector, std::map 등 STL 컨테이너/템플릿은 지원하지 않는다.
 //   문자열은 C 스타일 char 배열 + <cstring> 함수(strlen, strcmp 등)로 다룬다.
-// - class는 "실험적" 지원이라 일부 문법에서 예상과 다르게 동작할 수 있다.
+// - struct/class는 지원하지 않는다: struct는 파싱은 되지만 타입 등록 로직이 없어
+//   런타임에 "type struct X is not defined" 에러가 나고, class는 문법 자체가
+//   정의돼 있지 않아 파싱 단계에서 바로 실패한다.
 // - 표준 입출력은 cin/cout/endl 정도만 지원한다.
 
 const DEFAULT_TIMEOUT_MS = 5000;
