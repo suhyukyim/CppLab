@@ -624,6 +624,60 @@
           }
         }
       ]
+    },
+    {
+      "id": "ch11",
+      "title": "11. 표준입출력 심화",
+      "lessons": [
+        {
+          "id": "ch11-l01",
+          "title": "cin으로 여러 값 한 번에 읽기",
+          "description": "`cin >> a >> b;`처럼 `>>`를 이어 쓰면 값 여러 개를 한 번에 읽을 수 있어요. 표준 입력 상자에 공백으로 구분해서 `3 4`처럼 적으면, 첫 번째 값이 `a`에, 두 번째 값이 `b`에 들어가요.\n\n이 레슨을 실행하려면 화면 아래 표준 입력 상자를 펼쳐서 `3 4`를 입력해야 해요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int width, height;`를 선언하고 `cin`으로 두 값을 한 번에 읽어 `width * height`를 출력하세요.\n\n💡 표준 입력 상자에 `6 7`을 입력한 뒤 실행하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int width, height;\n    // cin으로 두 값을 읽고 곱을 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "42",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch11-l02",
+          "title": "cin을 여러 줄로 나눠 읽기",
+          "description": "`cin`은 공백뿐 아니라 줄바꿈도 값과 값 사이의 구분자로 봐요. 그래서 `cin >> a;`와 `cin >> b;`를 따로 호출해도, 표준 입력 상자에 값을 줄마다 하나씩 적어두면 순서대로 읽어와요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a;\n    int b;\n    cin >> a;\n    cin >> b;\n    cout << a * b << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int a, b, c;`를 선언하고 `cin`을 세 번 호출해 값을 하나씩 읽은 뒤, 세 값의 합을 출력하세요.\n\n💡 표준 입력 상자에 다음처럼 세 줄로 입력한 뒤 실행하세요:\n```\n10\n20\n30\n```",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a;\n    int b;\n    int c;\n    // cin을 세 번 호출해 값을 읽으세요\n\n    cout << a + b + c << endl;\n    return 0;\n}",
+            "expectedOutput": "60",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch11-l03",
+          "title": "정수·문자 섞어 읽기",
+          "description": "`cin`은 변수의 자료형에 맞춰 값을 읽기 때문에, 자료형이 다른 값도 한 줄에서 순서대로 읽을 수 있어요. `cin >> a >> op >> b;`에서 `a`가 `int`, `op`가 `char`면, `7 + 3`처럼 입력해도 각자 알맞은 자료형으로 잘 들어가요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a;\n    char op;\n    int b;\n    cin >> a >> op >> b;\n    cout << a << \" \" << op << \" \" << b << endl;\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`char grade;`와 `int score;`를 선언하고 `cin`으로 순서대로 읽은 뒤, `score`와 `grade`를 이 순서로(공백으로 구분해) 출력하세요.\n\n💡 표준 입력 상자에 `A 95`를 입력한 뒤 실행하세요.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade;\n    int score;\n    // cin으로 읽고 score, grade 순서로 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "95 A",
+            "checkType": "output"
+          }
+        },
+        {
+          "id": "ch11-p01",
+          "title": "도전 ★★★ 두 수와 연산자로 계산기 만들기",
+          "description": "`cin`으로 읽은 값과 4장에서 배운 `if`/`else if`를 조합해 진짜 계산기를 만들어 봐요. 연산자를 `char`로 읽어서 `+`, `-`, `*`, `/`와 비교하면 돼요.",
+          "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    char op;\n    cin >> a >> op >> b;\n    if (op == '+') {\n        cout << a + b << endl;\n    } else {\n        cout << a - b << endl;\n    }\n    return 0;\n}",
+          "exercise": {
+            "prompt": "`int a, b;`와 `char op;`를 `cin`으로 읽어, `op`가 `+`,`-`,`*`,`/` 중 무엇인지에 따라 계산 결과를 출력하는 계산기를 만드세요.\n\n**통과 기준**\n- `if`/`else if` 체인으로 네 가지 연산을 모두 처리할 것\n- 표준 입력 상자에 `20 / 4`를 입력한 뒤 실행\n- 출력: `5`",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    char op;\n    cin >> a >> op >> b;\n    // op에 따라 계산 결과를 출력하세요\n\n    return 0;\n}",
+            "expectedOutput": "5",
+            "checkType": "output"
+          }
+        }
+      ]
     }
   ]
 }
